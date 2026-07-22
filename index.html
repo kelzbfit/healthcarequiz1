@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KelzBFit · Why Has Every Diet Failed You as a Healthcare Mama?</title>
+<!-- ════════════════════════════════════════════════════════════════
+     KelzBFit Quiz Funnel  ·  built for Kelli Brower
+     ⬇ TO GO LIVE: replace the booking link below (search "bookingUrl")
+        with Kelli's real call-booking URL.  Nothing else needs editing.
+     ════════════════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2E2433;          /* deep aubergine — warm dark */
+  --ink-soft:#6B5B6E;     /* muted plum-grey, secondary text */
+  --bg:#FFFBF7;           /* warm near-white */
+  --bg-tint:#F1FBF8;      /* soft pink-teal wash */
+  --card:#FFFFFF;
+  --coral:#FFA6C9;        /* light pink — primary / CTA */
+  --coral-deep:#E8709E;
+  --amber:#6FE0D0;        /* light teal — gradient partner */
+  --line:rgba(46,36,51,.10);
+  --line-soft:rgba(46,36,51,.06);
+  --grad:linear-gradient(90deg,var(--coral),var(--amber));
+  --shadow:0 18px 50px -22px rgba(46,36,51,.30);
+  --shadow-sm:0 6px 20px -12px rgba(46,36,51,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+  overflow-x:hidden;
+}
+/* ambient pink-teal wash */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(111,224,208,.20) 0%, transparent 55%),
+    radial-gradient(110% 80% at -5% 110%, rgba(255,166,201,.16) 0%, transparent 55%);
+}
+.wrap{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 20px;
+}
+.stage{
+  width:100%;max-width:600px;
+  transition:opacity .26s ease,transform .26s ease;
+}
+.stage.is-exiting{opacity:0;transform:translateX(-22px)}
+.stage.is-entering{opacity:0;transform:translateX(22px)}
+
+/* ── brand row ── */
+.brand{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:22px;
+}
+.brand-mark{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);
+}
+.brand-mark b{color:var(--coral-deep)}
+.brand-tag{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);padding-left:11px;margin-left:1px;border-left:1px solid var(--line);
+}
+
+/* ── card ── */
+.card{
+  background:var(--card);
+  border:1px solid var(--line-soft);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:34px 32px 30px;
+}
+@media(max-width:520px){ .card{padding:26px 20px 24px;border-radius:20px} }
+
+/* ── reboot meter (signature) ── */
+.meter-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.meter-label{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+.meter-pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:13px;color:var(--coral-deep)}
+.meter{
+  height:8px;border-radius:99px;background:var(--bg-tint);
+  overflow:hidden;position:relative;
+}
+.meter-fill{
+  height:100%;width:0%;border-radius:99px;background:var(--grad);
+  transition:width .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 12px rgba(111,224,208,.55);
+}
+
+/* ── question ── */
+.kicker{
+  font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--coral-deep);margin:26px 0 12px;
+}
+.q-text{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:clamp(23px,5.2vw,30px);line-height:1.15;
+  letter-spacing:-.015em;color:var(--ink);margin-bottom:22px;
+}
+.options{display:flex;flex-direction:column;gap:11px}
+.opt{
+  text-align:left;width:100%;cursor:pointer;
+  font-family:inherit;font-size:15.5px;font-weight:500;color:var(--ink);
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:15px;
+  padding:16px 18px;
+  display:flex;align-items:center;gap:14px;
+  transition:border-color .18s,background .18s,transform .12s,box-shadow .18s;
+}
+.opt .dot{
+  flex-shrink:0;width:20px;height:20px;border-radius:50%;
+  border:2px solid var(--line);transition:all .18s;
+  display:grid;place-items:center;
+}
+.opt:hover{border-color:var(--coral);background:#FFF6FA;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.opt:focus-visible{outline:3px solid rgba(255,166,201,.45);outline-offset:2px}
+.opt.chosen{border-color:var(--coral);background:#FFECF4}
+.opt.chosen .dot{border-color:var(--coral);background:var(--coral)}
+.opt.chosen .dot::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+
+/* ── start screen ── */
+.start-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--coral-deep);background:var(--bg-tint);
+  padding:7px 13px;border-radius:99px;margin-bottom:18px;
+}
+.start-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1.04;
+  letter-spacing:-.025em;color:var(--ink);margin-bottom:14px;
+}
+.start-title .hl{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.start-sub{font-size:16px;color:var(--ink-soft);margin-bottom:26px;max-width:46ch}
+.btn{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;font-size:16px;letter-spacing:.005em;
+  color:#fff;background:var(--coral);border:none;border-radius:14px;
+  padding:16px 26px;cursor:pointer;width:100%;
+  box-shadow:0 10px 26px -12px rgba(232,112,158,.6);
+  transition:transform .14s,box-shadow .18s,background .18s;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn:hover{background:var(--coral-deep);transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(232,112,158,.7)}
+.btn:focus-visible{outline:3px solid rgba(255,166,201,.5);outline-offset:3px}
+.btn .arr{transition:transform .18s}
+.btn:hover .arr{transform:translateX(4px)}
+.reassure{
+  display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;
+  font-size:13px;color:var(--ink-soft);font-weight:500;
+}
+.reassure span{display:inline-flex;align-items:center;gap:6px}
+.reassure .tick{color:var(--coral-deep);font-weight:800}
+
+/* ── result ── */
+.res-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.res-type{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;font-size:clamp(28px,6.4vw,42px);line-height:1.05;
+  letter-spacing:-.025em;margin-bottom:18px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.res-body{font-size:16px;color:var(--ink);margin-bottom:22px;line-height:1.65}
+.action{
+  background:var(--bg-tint);border-radius:16px;padding:18px 20px;margin-bottom:24px;
+  border:1px solid rgba(255,166,201,.2);
+}
+.action-label{
+  font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--coral-deep);margin-bottom:7px;display:flex;align-items:center;gap:7px;
+}
+.action-body{font-size:15px;color:var(--ink);font-weight:500;line-height:1.55}
+.retake{
+  display:block;margin:16px auto 0;background:none;border:none;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.retake:hover{color:var(--coral-deep)}
+.foot-note{margin-top:18px;font-size:12px;color:var(--ink-soft);text-align:center;opacity:.8}
+
+@keyframes pop{0%{opacity:0;transform:scale(.96) translateY(10px)}100%{opacity:1;transform:none}}
+.res-anim{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage" aria-live="polite"></div>
+</div>
+
+<script>
+const QUIZ = {"brandTag": "The Healthcare Mom Diet Trap Quiz", "kicker": "Why Every Diet Has Failed You", "startTitle": "Why has <span class='hl'>every diet</span> failed you as a healthcare mama?", "startSub": "It's not your willpower — and it's definitely not because you don't work hard enough. Every plan you've tried was built for someone with a normal schedule, not 12-hour shifts, call nights, and a family who needs you the second you walk in the door. In 2 minutes, find out which of the 3 diet traps is keeping you stuck — and the one shift that finally makes fat loss work with your real life.", "startCta": "Show me why", "resultCta": "Show Me How To Lose It For Good", "footNote": "This quiz is for education and encouragement — not medical advice.", "bookingUrl": "https://your-booking-link.com", "questions": [{"q": "Be honest — how do most of your diets begin?", "options": [{"text": "A big 'this rotation I mean it' fresh start after a rough stretch of shifts", "type": "A"}, {"text": "A new workout plan I swear I'll do before or after my shifts", "type": "B"}, {"text": "Cutting out carbs, sugar, or whatever the break room snacks are", "type": "C"}]}, {"q": "And how do they usually end?", "options": [{"text": "One brutal shift or a sick kid throws me off, I feel like I blew it, and I quit", "type": "A"}, {"text": "I'm too wiped after 12 hours on my feet to keep it up, or I get hurt", "type": "B"}, {"text": "I can't sustain the restriction and end up face-first in the vending machine at 3am", "type": "C"}]}, {"q": "Which belief sounds most like yours?", "options": [{"text": "If I could just be consistent despite my schedule, I'd finally get there", "type": "A"}, {"text": "I have to earn my food with a workout, even on the days I have nothing left", "type": "B"}, {"text": "Certain foods are 'bad' and I shouldn't eat them, especially the quick stuff I grab at work", "type": "C"}]}, {"q": "What's your relationship with the scale or tracking?", "options": [{"text": "All-in for a week between shifts, then I abandon it the next busy stretch", "type": "A"}, {"text": "I obsess over burning off whatever I ate on shift, even when I'm exhausted", "type": "B"}, {"text": "It comes with constant guilt and rules around food I don't have the bandwidth to follow", "type": "C"}]}, {"q": "After a 'slip-up' — a fast food run between patients or a skipped workout — you usually…", "options": [{"text": "Write off the week and plan to restart once things calm down (they never do)", "type": "A"}, {"text": "Punish it with an extra workout you don't have time or energy for", "type": "B"}, {"text": "Spiral — once the rules are 'broken,' the whole day falls apart", "type": "C"}]}], "results": {"A": {"name": "The Serial Restarter", "body": "You're not lazy or undisciplined — you're stuck in a loop the diet industry built for someone with a 9-to-5 and a predictable week, not a healthcare schedule. Every 'fresh start' sets the bar at perfect, so one hard shift, one sick kid, or one overnight call feels like failure and you quit, only to restart weeks later. The restarting is the problem, not you. Real change comes from never needing a clean slate again — just adjusting around your schedule and continuing.", "action": "Don't start over. Pick ONE small thing you can keep even on your worst shift week, and when you miss a day, simply continue the next — no restart, no 'Monday,' no clean slate."}, "B": {"name": "The Cardio Over-Doer", "body": "You've been taught to earn your food and out-exercise your eating — and on top of a job that already has you on your feet for 12+ hours, it's quietly working against you. Piling on more cardio while running on caffeine and cafeteria food raises your stress, eats into the muscle that keeps your metabolism working, and leaves you exhausted with nothing to show for it. You don't need to move more. You need to fuel like someone with a physically demanding job, and build instead of burn.", "action": "Swap one extra cardio session for strength work this week, and eat a real, protein-rich meal after your shift instead of 'saving' the calories. Build the engine instead of running it into the ground."}, "C": {"name": "The Fearful Restrictor", "body": "Somewhere along the way food became the enemy — and between rushed break room meals and rigid 'clean eating' rules, the guilt has only gotten louder. But every 'forbidden' food and rigid rule sets up the exact restrict-then-rebound swing that stalls fat loss and steals the little peace you have left in a day. Food freedom isn't the reward at the end of a long shift; it's the thing that finally makes this sustainable for a schedule like yours. You really can eat the foods you love, even grabbed between patients, and still lose fat.", "action": "Intentionally add back one 'off-limits' food you love this week — planned, portioned, and eaten without guilt, even if it's eaten standing up in the break room. Practicing food freedom on purpose is how the fear loses its grip."}}};
+
+/* ───── state ───── */
+let qi = 0;
+const scores = { A:0, B:0, C:0 };
+let lastChosen = null;
+const stage = document.getElementById('stage');
+const RM = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ───── helpers ───── */
+function brandRow(){
+  return `<div class="brand">
+    <span class="brand-mark">Kelz<b>B</b>Fit</span>
+    <span class="brand-tag">${QUIZ.brandTag}</span>
+  </div>`;
+}
+function swap(html){
+  if(RM){ stage.innerHTML = html; window.scrollTo({top:0}); return; }
+  stage.classList.add('is-exiting');
+  setTimeout(()=>{
+    stage.innerHTML = html;
+    stage.classList.remove('is-exiting');
+    stage.classList.add('is-entering');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('is-entering')));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }, 260);
+}
+
+/* ───── screens ───── */
+function renderStart(){
+  stage.innerHTML = `
+    ${brandRow()}
+    <div class="card">
+      <span class="start-eyebrow">⚡ The 2-Minute Quiz</span>
+      <h1 class="start-title">${QUIZ.startTitle}</h1>
+      <p class="start-sub">${QUIZ.startSub}</p>
+      <button class="btn" id="startBtn">${QUIZ.startCta} <span class="arr">→</span></button>
+      <div class="reassure">
+        <span><span class="tick">✓</span> Takes about 2 minutes</span>
+        <span><span class="tick">✓</span> No email required</span>
+        <span><span class="tick">✓</span> Instant results</span>
+      </div>
+    </div>`;
+  document.getElementById('startBtn').addEventListener('click', startQuiz);
+}
+
+function startQuiz(){
+  qi = 0; scores.A = scores.B = scores.C = 0;
+  swap(questionHTML(0));
+  setTimeout(bindOptions, RM?0:270);
+}
+
+function questionHTML(i){
+  const q = QUIZ.questions[i];
+  const pct = Math.round((i/QUIZ.questions.length)*100);
+  const opts = q.options.map((o,idx)=>`
+    <button class="opt" data-type="${o.type}" data-idx="${idx}">
+      <span class="dot"></span><span>${o.text}</span>
+    </button>`).join('');
+  return `
+    ${brandRow()}
+    <div class="card">
+      <div class="meter-row">
+        <span class="meter-label">Question ${i+1} of ${QUIZ.questions.length}</span>
+        <span class="meter-pct">${pct}%</span>
+      </div>
+      <div class="meter"><div class="meter-fill" id="fill" style="width:${pct}%"></div></div>
+      <div class="kicker">${QUIZ.kicker}</div>
+      <h2 class="q-text">${q.q}</h2>
+      <div class="options">${opts}</div>
+    </div>`;
+}
+
+function bindOptions(){
+  document.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>choose(btn));
+  });
+  // grow the meter a touch on entry for momentum
+  const fill = document.getElementById('fill');
+  if(fill){ const next = Math.round(((qi+1)/QUIZ.questions.length)*100);
+    requestAnimationFrame(()=>{ fill.style.width = next+'%';
+      const pctEl=document.querySelector('.meter-pct'); if(pctEl) pctEl.textContent = next+'%'; }); }
+}
+
+function choose(btn){
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  scores[btn.dataset.type]++;
+  setTimeout(()=>{
+    if(qi < QUIZ.questions.length-1){
+      qi++;
+      swap(questionHTML(qi));
+      setTimeout(bindOptions, RM?0:270);
+    } else {
+      renderResult();
+    }
+  }, RM?0:300);
+}
+
+function topType(){
+  let best='A', bestN=-1;
+  for(const t of ['A','B','C']){ if(scores[t]>bestN){bestN=scores[t];best=t;} }
+  return best;
+}
+
+function renderResult(){
+  const r = QUIZ.results[topType()];
+  swap(`
+    ${brandRow()}
+    <div class="card res-anim">
+      <div class="res-eyebrow">Your result</div>
+      <h2 class="res-type">${r.name}</h2>
+      <p class="res-body">${r.body}</p>
+      <div class="action">
+        <div class="action-label">⚡ Your move this week</div>
+        <div class="action-body">${r.action}</div>
+      </div>
+      <a class="btn" href="${QUIZ.bookingUrl}" target="_blank" rel="noopener">${QUIZ.resultCta} <span class="arr">→</span></a>
+      <button class="retake" id="retakeBtn">Retake the quiz</button>
+      <div class="foot-note">${QUIZ.footNote}</div>
+    </div>`);
+  setTimeout(()=>{ const rb=document.getElementById('retakeBtn'); if(rb) rb.addEventListener('click', renderStart); }, RM?0:270);
+}
+
+renderStart();
+</script>
+</body>
+</html>
